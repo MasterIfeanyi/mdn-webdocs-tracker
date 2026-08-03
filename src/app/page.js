@@ -20,7 +20,7 @@ export default function PublicPage() {
 
   return (
     <main className="page public-page">
-      <h1>Open Source Contributions</h1>
+      <h1>MDN web docs Contributions</h1>
 
       {groups.length === 0 ? (
         <p>Nothing to show yet.</p>
