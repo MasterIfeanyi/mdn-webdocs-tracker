@@ -1,26 +1,186 @@
-@import "tailwindcss";
-
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --border-color: #000;
+  --muted-color: #666;
+  --bg-color: #fff;
+  --text-color: #000;
+  --archive-color: #e6c200;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg-color);
+  color: var(--text-color);
+  font-family: "Courier New", Courier, monospace;
+  margin: 0;
+  padding: 0;
+}
+
+.page {
+  max-width: 700px;
+  margin: 60px auto;
+  padding: 0 20px;
+}
+
+.page h1 {
+  font-size: 20px;
+  letter-spacing: 1px;
+  margin-bottom: 32px;
+}
+
+.page h2 {
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted-color);
+  margin-bottom: 8px;
+}
+
+.field {
+  margin-bottom: 24px;
+}
+
+.field label {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted-color);
+  margin-bottom: 6px;
+}
+
+.input,
+.textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border-color);
+  font-family: inherit;
+  font-size: 14px;
+  background: var(--bg-color);
+  color: var(--text-color);
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.btn {
+  padding: 12px 24px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-color);
+  color: var(--text-color);
+  font-family: inherit;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.btn:hover {
+  opacity: 0.7;
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--border-color);
+  color: var(--bg-color);
+}
+
+.status-message {
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--muted-color);
+}
+
+.divider {
+  border: none;
+  border-top: 1px solid #ddd;
+  margin: 48px 0;
+}
+
+/* Tag input chips */
+.tag-input-box {
+  border: 1px solid var(--border-color);
+  padding: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag-chip {
+  background: var(--text-color);
+  color: var(--bg-color);
+  border-radius: 16px;
+  padding: 4px 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.tag-chip.archived {
+  background: var(--archive-color);
+  color: var(--text-color);
+}
+
+.tag-chip button {
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  padding: 0;
+}
+
+.tag-input-box input {
+  border: none;
+  outline: none;
+  flex: 1;
+  min-width: 100px;
+  font-family: inherit;
+  font-size: 14px;
+  background: transparent;
+  color: var(--text-color);
+}
+
+/* Saved links list */
+.link-card {
+  border: 1px solid var(--border-color);
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.link-card a {
+  color: var(--text-color);
+  word-break: break-all;
+}
+
+.link-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0;
+}
+
+.link-card-tags .tag-chip {
+  font-size: 12px;
+}
+
+.link-card-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.link-card-actions .btn {
+  padding: 6px 14px;
+  font-size: 11px;
 }

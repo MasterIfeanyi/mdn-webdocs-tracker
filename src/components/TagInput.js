@@ -42,36 +42,13 @@ export default function TagInput({ tags, setTags, existingTags }) {
     setTags(updated);
   }
 
-  return (
+return (
     <div>
-      <div
-        style={{
-          border: "1px solid #ccc",
-          padding: "8px",
-          display: "flex",
-          flexWrap: "wrap",
-          gap: "8px",
-        }}
-      >
+      <div className="tag-input-box">
         {tags.map((tag, index) => (
-          <span
-            key={index}
-            style={{
-              background: "#000",
-              color: "#fff",
-              borderRadius: "16px",
-              padding: "4px 10px",
-              display: "inline-flex",
-              alignItems: "center",
-              gap: "6px",
-            }}
-          >
+          <span key={index} className={`tag-chip ${tag.name === "archived" ? "archived" : ""}`}>
             {tag.name}
-            <button
-              type="button"
-              onClick={() => removeTag(index)}
-              style={{ background: "none", border: "none", color: "#fff", cursor: "pointer" }}
-            >
+            <button type="button" onClick={() => removeTag(index)}>
               x
             </button>
           </span>
@@ -83,7 +60,6 @@ export default function TagInput({ tags, setTags, existingTags }) {
           onKeyDown={handleKeyDown}
           onBlur={addTag}
           placeholder="Add tag"
-          style={{ border: "none", outline: "none", flex: 1, minWidth: "100px" }}
         />
       </div>
 
@@ -94,10 +70,11 @@ export default function TagInput({ tags, setTags, existingTags }) {
               <input
                 key={index}
                 type="text"
+                className="input"
                 placeholder={`Description for new tag "${tag.name}" (optional, only asked once)`}
                 value={tag.description}
                 onChange={(e) => updateDescription(index, e.target.value)}
-                style={{ width: "100%", padding: "6px", marginBottom: "4px" }}
+                style={{ marginBottom: "4px" }}
               />
             ) : null
           )}
