@@ -19,7 +19,7 @@ export default function PublicPage() {
   if (isError) return <main className="page"><p>Something went wrong.</p></main>;
 
   return (
-    <main className="page">
+    <main className="page public-page">
       <h1>Open Source Contributions</h1>
 
       {groups.length === 0 ? (
