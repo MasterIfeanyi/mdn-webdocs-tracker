@@ -13,6 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
+  metadataBase: new URL("https://ifeanyi-mdn-webdocs.netlify.app"),
   title: "Ifeanyi — MDN web docs Contributions",
   description: "A collection of open source contributions across Mozilla Firefox, MDN Web Docs, and other projects.",
   openGraph: {
