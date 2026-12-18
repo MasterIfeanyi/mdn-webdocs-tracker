@@ -14,13 +14,13 @@ const geistMono = Geist_Mono({
 
 export const metadata = {
   metadataBase: new URL("https://ifeanyi-mdn-webdocs.netlify.app"),
-  title: "Ifeanyi — MDN web docs Contributions",
+  title: "MDN web docs Contributions",
   description: "A collection of open source contributions across Mozilla Firefox, MDN Web Docs, and other projects.",
   openGraph: {
-    title: "Ifeanyi — MDN web docs Contributions",
+    title: "MDN web docs Contributions",
     description: "A collection of open source contributions across Mozilla Firefox, MDN Web Docs, and other projects.",
     url: "https://ifeanyi-mdn-webdocs.netlify.app/",
-    siteName: "Ifeanyi — MDN web docs Contributions",
+    siteName: "MDN web docs Contributions",
     images: [
       {
         url: "/opengraph-image.png",
@@ -33,7 +33,7 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ifeanyi — MDN web docs Contributions",
+    title: "MDN web docs Contributions",
     description: "A collection of open source contributions across Mozilla Firefox, MDN Web Docs, and other projects.",
     images: ["/opengraph-image.png"],
   },
